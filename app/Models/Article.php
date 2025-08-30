@@ -27,3 +27,16 @@ class Article extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 }
+
+protected $fillable = ['title','content','category_id','thumbnail'];
+
+// Sanitize before saving
+public static function boot()
+{
+    parent::boot();
+
+    static::saving(function ($article) {
+        $article->content = clean($article->content); // needs "mewebstudio/purifier" package
+    });
+}
+
