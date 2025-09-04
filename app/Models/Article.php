@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Article extends Model
 {
@@ -12,6 +13,7 @@ class Article extends Model
         'category_id', 'title', 'slug', 'excerpt', 'content', 'thumbnail', 'user_id', 'published'
     ];
 
+    // Relationships
     public function category()
     {
         return $this->belongsTo(Category::class);
@@ -26,17 +28,14 @@ class Article extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    // Sanitize before saving
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::saving(function ($article) {
+            $article->content = clean($article->content); // requires "mewebstudio/purifier" package
+        });
+    }
 }
-
-protected $fillable = ['title','content','category_id','thumbnail'];
-
-// Sanitize before saving
-public static function boot()
-{
-    parent::boot();
-
-    static::saving(function ($article) {
-        $article->content = clean($article->content); // needs "mewebstudio/purifier" package
-    });
-}
-

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory; // <-- add this
 
 class Ad extends Model
 {
@@ -10,4 +11,3 @@ class Ad extends Model
 
     protected $fillable = ['location', 'image_url', 'link', 'script_code'];
 }
-

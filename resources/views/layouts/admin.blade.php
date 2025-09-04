@@ -3,53 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digi News Admin - @yield('title')</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Admin - @yield('title')</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
+<body class="bg-gray-100 flex min-h-screen">
 
-<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const editors = document.querySelectorAll('.rich-editor');
-        editors.forEach((el) => {
-            ClassicEditor.create(el, {
-                toolbar: [
-                    'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', '|',
-                    'blockQuote', 'insertTable', 'mediaEmbed', 'undo', 'redo'
-                ]
-            }).catch(error => console.error(error));
-        });
-    });
-</script>
+    {{-- Sidebar --}}
+    <aside class="w-64 bg-white shadow-md flex flex-col">
+        <div class="p-6 text-xl font-bold border-b">DigiNews Admin</div>
+        <nav class="flex-1 px-4 py-6 space-y-2">
+            <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 rounded hover:bg-gray-200 {{ request()->routeIs('admin.dashboard') ? 'bg-gray-200' : '' }}">
+                Dashboard
+            </a>
+            <a href="{{ route('articles.index') }}" class="block px-4 py-2 rounded hover:bg-gray-200">
+                Articles
+            </a>
+            <a href="{{ route('categories.index') }}" class="block px-4 py-2 rounded hover:bg-gray-200">
+                Categories
+            </a>
+            <a href="{{ route('ads.index') }}" class="block px-4 py-2 rounded hover:bg-gray-200">
+                Ads
+            </a>
+            <a href="{{ route('admin.comments.index') }}" class="block px-4 py-2 rounded hover:bg-gray-200">
+                Comments
+            </a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="w-full text-left px-4 py-2 rounded hover:bg-gray-200">
+                    Logout
+                </button>
+            </form>
+        </nav>
+    </aside>
 
-<body class="bg-light">
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="{{ route('admin.dashboard') }}">Digi News Admin</a>
-        <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a href="{{ route('home') }}" class="nav-link">View Site</a></li>
-            <li class="nav-item"><a href="{{ route('logout') }}" class="nav-link">Logout</a></li>
-        </ul>
-    </div>
-</nav>
-
-<div class="container my-4">
-    <div class="row">
-        <div class="col-md-3">
-            <div class="list-group">
-                <a href="{{ route('admin.dashboard') }}" class="list-group-item">Dashboard</a>
-                <a href="{{ route('articles.index') }}" class="list-group-item">Articles</a>
-                <a href="{{ route('categories.index') }}" class="list-group-item">Categories</a>
-                <a href="{{ route('ads.index') }}" class="list-group-item">Ads</a>
-                <a href="{{ route('comments.index') }}" class="list-group-item">Comments</a>
-            </div>
-        </div>
-        <div class="col-md-9">
-            @yield('content')
-        </div>
-    </div>
-</div>
+    {{-- Main Content --}}
+    <main class="flex-1 p-6">
+        @yield('content')
+    </main>
 
 </body>
 </html>
